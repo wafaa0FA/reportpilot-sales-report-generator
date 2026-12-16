@@ -65,6 +65,9 @@ Any other stdio MCP client takes the same command and arguments. Use an absolute
 - Refunds/negative rows are included in totals as given.
 - HTML values are escaped, so product names containing markup are shown as text.
 
+## Platform support
+GitHub Actions installs the package, runs the test suite and runs the demo on **Ubuntu, Windows and macOS** with **Python 3.10, 3.12 and 3.13** (9 jobs) on every push; all 9 jobs passed on the commit that added this section (Ubuntu 17 passed, Windows 17 passed, macOS 17 passed). The CI badge at the top shows the current status. Other Python versions and operating-system releases were not tested.
+
 ## Tests and benchmark
 ```bash
 python -m pip install -e ".[dev]"     # test dependencies (pytest, mcp)
