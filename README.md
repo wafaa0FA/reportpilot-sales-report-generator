@@ -45,6 +45,7 @@ Tools: `sales_metrics` (read-only) and `generate_report` (writes one new `.html`
 
 ## Tests and benchmark
 ```bash
+python -m pip install -e ".[dev]"     # test dependencies (pytest, mcp)
 python -m pytest -q          # 16 tests
 python benchmarks/bench.py --write
 ```
