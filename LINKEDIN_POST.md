@@ -4,7 +4,7 @@ It reads a CSV or Excel file, detects the columns (or takes a --map override), c
 
 Measured on my machine (Windows 11, Python 3.13), checked against ground truth accumulated independently by the data generator:
 - 10k / 100k / 500k synthetic sales rows: every total, month, product and region figure matched exactly
-- 500,000 rows in about 30 s (about 16,700 rows/s, timed with memory tracing on), 278 MB peak Python heap
+- 500,000 rows in 63 s in the saved run (about 8,000 rows/s, timed with memory tracing on; an earlier run took 30 s, so expect noisy timings), 278 MB peak Python heap
 - The report itself stays around 9 KB
 
 Limits: first sheet only, one currency symbol, whole file in memory, static charts. The benchmark uses synthetic data.
