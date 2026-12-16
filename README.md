@@ -1,5 +1,7 @@
 # ReportPilot — Automated Business Report Generator
 
+[![CI](https://github.com/wafaa0FA/reportpilot-sales-report-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/wafaa0FA/reportpilot-sales-report-generator/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+
 Turn a sales CSV or Excel file into a **single self-contained HTML report**: revenue, orders, average order value, units, monthly trend, best/weakest month, month-over-month growth, and top products / categories / regions / customers, with inline SVG charts. No JavaScript, no external files, no network. Open it in any browser, email it, or print it to PDF.
 
 ![report](docs/report.png)
@@ -7,7 +9,7 @@ Turn a sales CSV or Excel file into a **single self-contained HTML report**: rev
 
 ## Install and run
 ```bash
-git clone <repo-url> && cd ReportPilot
+git clone https://github.com/wafaa0FA/reportpilot-sales-report-generator.git && cd reportpilot-sales-report-generator
 python -m pip install -e .
 python -m reportpilot demo
 ```
@@ -35,6 +37,26 @@ pip install -e ".[mcp]"
 reportpilot-mcp --allow ~/data
 ```
 Tools: `sales_metrics` (read-only) and `generate_report` (writes one new `.html` in allowed directories; refuses to overwrite unless `overwrite=true`). Works without any AI assistant.
+
+### MCP client configuration
+Install the package with its MCP extra into the Python your client will use (`python -m pip install -e ".[mcp]"`), then register the server. `python -m reportpilot.mcp_server` works on Windows, macOS and Linux without relying on PATH.
+
+**Claude Desktop** (`claude_desktop_config.json`):
+```json
+{
+  "mcpServers": {
+    "reportpilot": {
+      "command": "python",
+      "args": ["-m", "reportpilot.mcp_server", "--allow", "/path/to/folder"]
+    }
+  }
+}
+```
+**Claude Code:** `claude mcp add reportpilot -- python -m reportpilot.mcp_server --allow /path/to/folder`
+
+Any other stdio MCP client takes the same command and arguments. Use an absolute path to the right interpreter (for example your virtual environment's `python`) if `python` is not the one with ReportPilot installed. `--allow` may be repeated; `REPORTPILOT_ALLOWED_DIRS` (path-separator list) is an alternative. With no allowed directory the server refuses every path.
+
+**What was verified** (real stdio sessions, see `tests/test_mcp.py`): the server starts, tools are discovered, tools return structured results on the bundled sample data, paths outside the allowed directories are refused with a readable reason and no side effect. `sales_metrics` is read-only; `generate_report` refuses to overwrite an existing file.
 
 ## Limitations
 - First sheet only for Excel; one currency (you choose the symbol, no conversion). Amounts use Decimal; both `1,234.50` and `1.234,50` are understood.
